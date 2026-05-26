@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }} - 迪克森林</title>
+  <style>
+    {{ base_styles() | safe }}
+    {{ gallery_styles_html | safe }}
+    {{ lightbox_styles_html | safe }}
+    {{ editor_page_styles('980px') | safe }}
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <section class="panel">
+      <span class="eyebrow">Compose</span>
+      <h1 style="margin:16px 0 10px;">{{ title }}</h1>
+      <p class="meta">以 {{ current_user.nickname }} 的身份整理这篇主题。</p>
+      <div class="toolbar">
+        <a class="nav-link" href="/">返回首页</a>
+        <a class="nav-link" href="/profile">个人资料</a>
+      </div>
+      {% if notice %}<div class="flash ok">{{ notice }}</div>{% endif %}
+      {% if error %}<div class="flash err">{{ error }}</div>{% endif %}
+      <form method="post" action="{{ action }}" enctype="multipart/form-data">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <label for="category_slug">分类</label>
+        <select id="category_slug" name="category_slug">{{ category_options_html | safe }}</select>
+        <label for="title">标题</label>
+        <input id="title" type="text" name="title" maxlength="{{ max_title_len }}" value="{{ values.title or '' }}" required>
+        <label for="body">正文</label>
+        <textarea id="body" name="body" maxlength="{{ max_post_len }}" rows="10">{{ values.body or '' }}</textarea>
+        <label>图片</label>
+        {{ upload_picker_html | safe }}
+        {{ current_image_html | safe }}
+        <button type="submit">{{ submit_text }}</button>
+      </form>
+    </section>
+  </div>
+  {{ lightbox_markup_html | safe }}
+  {{ upload_script_html | safe }}
+  {{ gallery_script_html | safe }}
+  {{ lightbox_script_html | safe }}
+  {{ flash_script_html | safe }}
+</body>
+</html>

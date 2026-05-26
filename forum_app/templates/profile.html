@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>个人资料 - 迪克森林</title>
+  <style>
+    {{ base_styles() | safe }}
+    {{ management_page_styles() | safe }}
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <section class="hero">
+      <span class="eyebrow">Identity</span>
+      <h1 style="margin: 16px 0 10px;">{{ current_user.nickname }}</h1>
+      <p>用户名：{{ current_user.username }}<span class="role-badge {{ role_class }}">{{ role_label }}</span></p>
+      <div class="toolbar">
+        <a class="nav-link" href="/">返回首页</a>
+        <a class="nav-link" href="/logout">退出</a>
+      </div>
+      <div class="stat-grid">
+        <article class="stat-card"><strong>{{ stats.post_count }}</strong><span>主题数量</span></article>
+        <article class="stat-card"><strong>{{ stats.comment_count }}</strong><span>回复数量</span></article>
+        <article class="stat-card"><strong>{{ current_user.created_at }}</strong><span>加入时间</span></article>
+      </div>
+    </section>
+    <section class="panel">
+      <h2 style="margin: 0 0 10px;">编辑资料</h2>
+      {% if notice %}<div class="flash ok">{{ notice }}</div>{% endif %}
+      {% if error %}<div class="flash err">{{ error }}</div>{% endif %}
+      <form method="post" action="/profile" class="profile-form">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <label for="nickname">昵称</label>
+        <input id="nickname" type="text" name="nickname" maxlength="{{ max_nickname_len }}" value="{{ current_user.nickname }}" required>
+        <label for="bio">简介</label>
+        <textarea id="bio" name="bio" maxlength="{{ max_bio_len }}" rows="5" placeholder="介绍一下自己">{{ current_user.bio or '' }}</textarea>
+        <button type="submit" style="margin-top: 18px;">保存资料</button>
+      </form>
+    </section>
+  </div>
+  {{ flash_script_html | safe }}
+</body>
+</html>

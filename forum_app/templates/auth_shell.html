@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>迪克森林</title>
+  <style>
+    {{ base_styles() | safe }}
+    body { padding: 24px 20px; }
+    .shell {
+      width: min(1180px, 100%);
+      margin: 0 auto;
+      min-height: calc(100vh - 48px);
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+    .hero, .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      box-shadow: 0 24px 72px rgba(31,41,55,0.12);
+    }
+    .hero { padding: 34px; position: relative; overflow: hidden; }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(140deg, rgba(255,255,255,0.2), transparent 40%),
+        linear-gradient(210deg, rgba(152,59,24,0.12), transparent 55%);
+      pointer-events: none;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto -70px -90px auto;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(152,59,24,0.14), transparent 68%);
+    }
+    .panel {
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      backdrop-filter: blur(10px);
+    }
+    h1 { margin: 18px 0 12px; font-size: clamp(46px, 7vw, 78px); line-height: 0.93; }
+    h2 { margin: 0 0 8px; font-size: 30px; }
+    p { color: var(--muted); line-height: 1.7; margin: 0; }
+    .lede { max-width: 620px; font-size: 18px; }
+    .brand-note {
+      display: inline-flex;
+      margin-top: 22px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(152,59,24,0.18);
+      background: rgba(255,255,255,0.52);
+      color: var(--accent-deep);
+      font-size: 14px;
+    }
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin: 28px 0;
+    }
+    .stat-card {
+      background: var(--panel-soft);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 16px;
+    }
+    .stat-card strong { display: block; font-size: 28px; margin-bottom: 6px; }
+    .feature-list { display: grid; gap: 12px; margin-top: 18px; }
+    .feature {
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(255,255,255,0.58);
+      color: var(--muted);
+      line-height: 1.65;
+    }
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      padding: 6px;
+      border-radius: 18px;
+      background: #efe1d1;
+      margin-bottom: 20px;
+    }
+    .tabs a {
+      text-decoration: none;
+      text-align: center;
+      color: var(--muted);
+      padding: 12px 14px;
+      border-radius: 14px;
+    }
+    .tabs a.active {
+      background: #fff;
+      color: var(--ink);
+      box-shadow: 0 8px 20px rgba(31,41,55,0.08);
+    }
+    .auth-form button {
+      width: 100%;
+      min-height: 48px;
+      margin-top: 18px;
+    }
+    label { display: block; margin: 16px 0 8px; color: var(--muted); font-size: 14px; }
+    .helper { margin-top: 12px; font-size: 14px; color: var(--muted); }
+    @media (max-width: 920px) {
+      .shell { grid-template-columns: 1fr; }
+      .stat-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <section class="hero">
+      <span class="eyebrow">Dick Forest</span>
+      <h1>迪克森林</h1>
+      <p class="lede">一个安静、清晰、适合沉淀内容的讨论空间。你可以在这里发起话题、交换观点、整理经验，也可以用自己的昵称慢慢建立稳定的个人形象。</p>
+      <div class="stat-grid">
+        <article class="stat-card"><strong>发帖</strong><span>围绕学习、项目、生活与兴趣发起主题。</span></article>
+        <article class="stat-card"><strong>回复</strong><span>在帖子下连续交流，补充信息与观点。</span></article>
+        <article class="stat-card"><strong>身份</strong><span>用固定昵称参与讨论，保留自己的风格。</span></article>
+      </div>
+      <div class="feature-list">
+        <div class="feature">围绕课程、项目、生活与兴趣展开持续讨论。</div>
+        <div class="feature">把零散问题整理成值得回看的主题与经验帖。</div>
+        <div class="feature">在干净稳定的页面里专注阅读、发帖与互动。</div>
+      </div>
+      <div class="brand-note">为熟人网络中的稳定交流而设计</div>
+    </section>
+    <main class="panel">
+      <div class="tabs">
+        <a href="/login" class="{{ login_active }}">登录</a>
+        <a href="/register" class="{{ register_active }}">注册</a>
+      </div>
+      <h2>{{ title }}</h2>
+      <p style="margin-bottom: 18px;">{{ subtitle }}</p>
+      {{ body_html | safe }}
+    </main>
+  </div>
+  {{ flash_script_html | safe }}
+</body>
+</html>

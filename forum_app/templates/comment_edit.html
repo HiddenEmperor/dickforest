@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>编辑回复 - 迪克森林</title>
+  <style>
+    {{ base_styles() | safe }}
+    {{ gallery_styles_html | safe }}
+    {{ lightbox_styles_html | safe }}
+    {{ editor_page_styles('920px') | safe }}
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <section class="panel">
+      <span class="eyebrow">Reply</span>
+      <h1 style="margin:16px 0 10px;">编辑回复</h1>
+      <p class="meta">继续完善你在主题中的回应。</p>
+      <div class="toolbar">
+        <a class="nav-link" href="/posts/{{ post_id }}">返回主题</a>
+        <a class="nav-link" href="/profile">个人资料</a>
+      </div>
+      {% if notice %}<div class="flash ok">{{ notice }}</div>{% endif %}
+      {% if error %}<div class="flash err">{{ error }}</div>{% endif %}
+      <form method="post" action="/comments/{{ comment.id }}/edit" enctype="multipart/form-data">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <input type="hidden" name="post_id" value="{{ post_id }}">
+        <label for="body">正文</label>
+        <textarea id="body" name="body" maxlength="{{ max_comment_len }}" rows="8">{{ comment.body or '' }}</textarea>
+        <label>图片</label>
+        {{ upload_picker_html | safe }}
+        {{ current_image_html | safe }}
+        <button type="submit">保存更新</button>
+      </form>
+    </section>
+  </div>
+  {{ lightbox_markup_html | safe }}
+  {{ upload_script_html | safe }}
+  {{ gallery_script_html | safe }}
+  {{ lightbox_script_html | safe }}
+  {{ flash_script_html | safe }}
+</body>
+</html>

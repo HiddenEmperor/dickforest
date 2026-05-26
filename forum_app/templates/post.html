@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page_title }} - 迪克森林</title>
+  <style>
+    {{ base_styles() | safe }}
+    {{ gallery_styles_html | safe }}
+    {{ lightbox_styles | safe }}
+    .shell { width: min(1180px, calc(100% - 32px)); margin: 26px auto 48px; }
+    .hero, .post-panel, .comment-card, .composer { background: var(--panel); border: 1px solid var(--line); border-radius: 24px; box-shadow: 0 20px 60px rgba(31,41,55,0.10); padding: 22px; }
+    .hero-head, .post-head, .comment-head, .toolbar, .comment-actions, .comment-actions-main { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; justify-content: space-between; }
+    .toolbar > *, .comment-actions > *, .comment-actions-main > * { min-width: 0; }
+    .toolbar { justify-content: flex-start; margin-top: 16px; }
+    .comment-actions { justify-content: space-between; align-items: center; margin-top: 14px; }
+    .comment-actions-main { justify-content: flex-start; align-items: stretch; }
+    .nav-link, .inline-link { display: inline-flex; align-items: center; justify-content: center; color: var(--muted); text-decoration: none; padding: 10px 14px; min-height: 44px; border-radius: 999px; background: rgba(255,255,255,0.62); border: 1px solid var(--line); }
+    .content-grid { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 20px; align-items: start; margin-top: 26px; }
+    .stack { display: block; }
+    .stack > * + * { margin-top: 18px; }
+    .stack > .flash { margin-bottom: 0; }
+    .stack > .flash + * { margin-top: 18px; }
+    .composer form { display: grid; min-width: 0; }
+    h1 { margin: 12px 0 10px; font-size: clamp(32px, 5vw, 56px); line-height: 1.02; }
+    h2 { margin: 0 0 10px; font-size: 28px; }
+    p { margin: 0; color: var(--muted); line-height: 1.8; }
+    .post-body, .comment-body { color: var(--ink); font-size: 17px; line-height: 1.85; white-space: normal; }
+    .post-image-wrap, .comment-image-wrap { margin-top: 16px; }
+    .post-image-frame { min-height: 520px; }
+    .comment-image-frame { min-height: 360px; }
+    .post-image { min-height: 496px; max-height: 496px; }
+    .comment-image { min-height: 336px; max-height: 336px; }
+    textarea { min-height: 140px; margin-bottom: 12px; }
+    .mini-btn { padding: 8px 12px; font-size: 14px; min-height: 40px; }
+    .comment-actions-main .inline-link, .comment-actions-main .inline-form button, .toolbar .nav-link, .toolbar .inline-form button { min-width: 104px; }
+    .comment-actions .inline-form, .vote-form { display: flex; }
+    .post-panel-footer { display: flex; justify-content: flex-end; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); }
+    .vote-controls { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-left: auto; }
+    .vote-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 74px; min-height: 40px; padding: 8px 12px; border-radius: 999px; border: 1px solid var(--line); background: rgba(255,255,255,0.72); color: var(--muted); }
+    .vote-btn.active { background: rgba(21, 128, 61, 0.12); border-color: rgba(21, 128, 61, 0.22); color: #166534; }
+    .vote-btn.down.active { background: rgba(185, 28, 28, 0.10); border-color: rgba(185, 28, 28, 0.18); color: #b91c1c; }
+    .vote-icon { display: inline-flex; width: 18px; height: 18px; }
+    .vote-icon svg { width: 18px; height: 18px; }
+    .vote-count { font-size: 13px; font-weight: 700; }
+    @media (max-width: 960px) { .content-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 640px) {
+      .shell { width: min(100%, calc(100% - 18px)); margin: 16px auto 30px; }
+      .hero, .post-panel, .comment-card, .composer { padding-left: 16px; padding-right: 16px; border-radius: 20px; }
+      .nav-link, .inline-link, .upload-label { width: 100%; }
+      .toolbar, .comment-actions { align-items: stretch; }
+      .comment-actions-main, .vote-controls { width: 100%; }
+      .comment-actions .inline-form, .comment-actions .inline-form button, .vote-form, .vote-btn { width: 100%; }
+      .post-image-frame { min-height: 320px; }
+      .comment-image-frame { min-height: 240px; }
+      .post-image { min-height: 296px; max-height: 296px; }
+      .comment-image { min-height: 216px; max-height: 216px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <section class="hero">
+      <div class="post-head">
+        <div>{{ status_html | safe }}</div>
+        <div class="meta">{{ post.created_at }}{% if post.updated_at %} · 已编辑{% endif %}</div>
+      </div>
+      <h1>{{ post.title }}</h1>
+      <p>发布者：<strong>{{ post.author_name }}</strong><span class="role-badge {{ badge_class }}">{{ author_role_label }}</span></p>
+      <div class="toolbar">
+        <a class="nav-link" href="/">返回首页</a>
+        <a class="nav-link" href="/profile">个人资料</a>
+        {{ actions_html | safe }}
+      </div>
+    </section>
+    <div class="content-grid">
+      <main class="stack">
+        {% if notice %}<div class="flash ok">{{ notice }}</div>{% endif %}
+        {% if error %}<div class="flash err">{{ error }}</div>{% endif %}
+        <article class="post-panel">
+          <div class="post-body">{{ post_body_html | safe }}</div>
+          {{ post_image_html | safe }}
+          <div class="post-panel-footer">{{ post_vote_html | safe }}</div>
+        </article>
+        <section class="stack">{{ comment_cards_html | safe }}</section>
+      </main>
+      <aside class="stack">{{ comment_form_html | safe }}</aside>
+    </div>
+  </div>
+  {{ lightbox_markup_html | safe }}
+  {{ upload_script_html | safe }}
+  {{ vote_script_html | safe }}
+  {{ gallery_script_html | safe }}
+  {{ lightbox_script_html | safe }}
+  {{ flash_script_html | safe }}
+</body>
+</html>

@@ -1,0 +1,15 @@
+.venv/
+.local/
+tls/
+__pycache__/
+forum_app/__pycache__/
+forum_app/renderers/__pycache__/
+*.pyc
+*.log
+forum.db
+submissions.log
+uploads/
+java_forum/out/
+java_forum/.sources
+java_forum/data/
+java_forum/uploads/
